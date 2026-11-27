@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AprovaIA — davidev.java</title>
+  <meta name="description" content="Plataforma que gera simulados do ENEM com IA, em produção em aprovaiaoficial.com.br. Diagnóstico gratuito sem cadastro, pagamento por cartão e Pix.">
+  <link rel="icon" href="imagens/favicon.png?v=3" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <script>document.documentElement.classList.add("js-anim");</script>
+</head>
+<body>
+
+<!-- ═══ FAIXA 01 — ESCURA · o projeto ════════════════════════ -->
+<header class="faixa" data-tema="escuro">
+  <div class="interno-largo">
+    <nav class="topo">
+      <a class="marca" href="index.html">
+        <img class="logo" src="imagens/logo.png" alt="" width="44" height="44">
+        <span class="assinatura">davidev<span class="acentuado">.java</span></span>
+      </a>
+      <ul class="links-topo">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="projetos.html" aria-current="page">Projetos</a></li>
+        <li><a href="sobre.html">Sobre mim</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="interno tres">
+    <div class="col-descricao">
+      <p class="placa">Projeto 02 · produto no ar</p>
+      <h1 class="com-simbolo"><img src="imagens/aprovaia-simbolo.png" alt="" width="56" height="56">AprovaIA</h1>
+      <p class="corpo">Plataforma que gera simulados do ENEM com IA, publicada em aprovaiaoficial.com.br. A pessoa escolhe objetivo, matérias, dificuldade e quantidade de questões, e a IA monta a prova.</p>
+      <p class="corpo">A entrada é um diagnóstico gratuito que funciona sem cadastro, para a pessoa experimentar antes de decidir. O pagamento é único e aceita cartão e Pix, cada um com o webhook que libera o acesso.</p>
+      <ul class="stack">
+        <li>React 19</li>
+        <li>TanStack Start</li>
+        <li>Vite</li>
+        <li>Supabase</li>
+        <li>Cloudflare Workers</li>
+        <li>Stripe</li>
+      </ul>
+    </div>
+
+    <div class="col-decisoes">
+      <p class="placa placa-interna">Problemas reais que eu resolvi</p>
+      <ul class="decisoes">
+        <li>O funil morria no navegador do Instagram. O SDK lia o <code>localStorage</code> a cada chamada, e lá dentro ele vem bloqueado e lança erro — derrubava até as rotas públicas. Passou a cair para <code>sessionStorage</code> e depois memória.</li>
+        <li>Dos usuários que abriam o diagnóstico, 21% desistiam na tela de carregamento esperando a IA. A primeira questão passou a vir pronta do banco e abre em menos de um segundo, enquanto a IA gera as outras em paralelo.</li>
+        <li>Questão que já está na tela nunca é substituída, travado no servidor e também no cliente. Sem isso a correção usaria um gabarito diferente do que a pessoa leu, e erraria calada.</li>
+      </ul>
+    </div>
+
+    <figure class="tela-projeto">
+      <div class="celular">
+        <img src="imagens/aprovaia-projeto.jpg" alt="Landing do AprovaIA no celular: ENEM 2026, treine nos assuntos que mais caem, e a participação histórica de cada assunto" width="620" height="1048">
+      </div>
+      <figcaption class="legenda">aprovaiaoficial.com.br</figcaption>
+      <div class="acoes acoes-tela">
+        <a class="botao" href="https://aprovaiaoficial.com.br" target="_blank" rel="noopener">Abrir o AprovaIA</a>
+      </div>
+    </figure>
+
+    <dl class="dados linha">
+      <div><dt>1.000+</dt><dd>visitas no site desde que ele entrou no ar</dd></div>
+      <div><dt>2</dt><dd>meios de pagamento integrados, cartão e Pix</dd></div>
+      <div><dt>0</dt><dd>cadastros exigidos para fazer o diagnóstico</dd></div>
+      <div><dt>1</dt><dd>domínio próprio, com o produto em produção</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ═══ FAIXA 02 — CLARA · rodapé ════════════════════════════ -->
+<section class="faixa" data-tema="claro">
+  <div class="interno unico">
+    <p class="placa">Contato</p>
+    <h2>Aberto a propostas</h2>
+    <p class="corpo">O caminho mais rápido é o WhatsApp.</p>
+    <div class="acoes">
+      <a class="botao" href="https://wa.me/5531971521813" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="botao contorno" href="projeto-oficina.html">Projeto anterior</a>
+    </div>
+
+    <p class="rodape-pagina">
+      <img class="logo" src="imagens/logo.png" alt="" width="30" height="30">
+      <span>davidev.java — David, programador backend</span>
+      <a href="projetos.html">Projetos</a>
+      <a href="index.html">Início</a>
+    </p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

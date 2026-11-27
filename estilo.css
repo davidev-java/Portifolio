@@ -1,0 +1,970 @@
+/* ═══════════════════════════════════════════════════════════
+   DAVIDEV.JAVA — tokens semânticos. Paleta tirada do 911 GT3:
+   azul Shark no corpo, preto na estrutura, dourado só em detalhe.
+   Nenhum componente escreve cor literal: todos leem as
+   variáveis abaixo. Cada faixa declara data-tema e só os
+   VALORES trocam — o desenho continua exatamente o mesmo.
+   ═══════════════════════════════════════════════════════════ */
+
+[data-tema="escuro"] {
+  --fundo:        #0B0B0B;
+  --texto:        #F2F2F2;
+  --texto-suave:  #9A9A9E;
+  --borda:        #242424;
+  --acento:       #4D8DF5;
+  --acento-forte: #1355D4;
+  --acento-hover: #2E6FF2;
+  --sobre-acento: #FFFFFF;
+  --acento-fraco: rgba(77, 141, 245, .10);
+  --dourado:      #C6AC72;
+  --aparelho:     #161616;
+}
+
+[data-tema="claro"] {
+  --fundo:        #F0F1F3;
+  --texto:        #0B0B0B;
+  --texto-suave:  #55585E;
+  --borda:        #D9DBDF;
+  --acento:       #1146B8;
+  --acento-forte: #0E3A9C;
+  --acento-hover: #1355D4;
+  --sobre-acento: #FFFFFF;
+  --acento-fraco: rgba(17, 70, 184, .07);
+  --dourado:      #8A6E33;
+  --aparelho:     #101010;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+
+* , *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 40px;
+
+  /* Barra de rolagem escondida. A página rola igual — dedo, roda,
+     teclado, barra de espaço, Page Down: só o desenho da barra sai. */
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* Edge legado */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+body {
+  margin: 0;
+  background: #0B0B0B;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ── A faixa: cor de ponta a ponta, corte reto, sem caixa ──── */
+
+.faixa {
+  background: var(--fundo);
+  color: var(--texto);
+  padding: clamp(58px, 6.4vw, 94px) clamp(24px, 7vw, 110px);
+}
+
+.interno,
+.interno-largo {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.interno {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(40px, 6vw, 84px);
+  align-items: start;
+}
+
+.interno.unico { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.interno.abertura { align-items: center; }
+
+/* Três colunas: descrição · celular · decisões.
+   Espalha na largura em vez de empilhar tudo numa coluna só. */
+.interno.tres {
+  grid-template-columns: minmax(0, 1fr) 280px minmax(0, 1fr);
+  column-gap: clamp(30px, 3.6vw, 54px);
+  row-gap: 0;
+}
+
+/* No HTML as decisões vêm antes do celular, porque é essa a ordem
+   de leitura no celular. Aqui o celular é puxado para o meio. */
+.interno.tres .col-descricao { order: 1; }
+.interno.tres .tela-projeto { order: 2; width: 280px; }
+.interno.tres .col-decisoes { order: 3; }
+.interno.tres .dados.linha { order: 4; margin-top: clamp(30px, 4vw, 52px); }
+.interno.tres .porque { order: 5; }
+
+.interno.tres .celular { max-width: 280px; }
+.interno.tres .col-decisoes .placa-interna { margin-top: 0; }
+
+/* Na coluna do meio tudo se alinha pelo eixo do celular:
+   a URL embaixo dele e o botão embaixo da URL. */
+.interno.tres .tela-projeto .legenda { text-align: center; }
+
+.acoes-tela {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+/* ── Cabeçalho ────────────────────────────────────────────── */
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--borda);
+  margin-bottom: clamp(56px, 8vw, 100px);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+/* A logo oficial já vem no quadrado azul: só arredonda as bordas */
+.logo {
+  display: block;
+  border-radius: 24%;
+}
+
+.marca .logo { width: 44px; height: 44px; }
+
+.logo-abertura {
+  width: clamp(84px, 11vw, 116px);
+  height: auto;
+  margin-bottom: clamp(26px, 4vw, 38px);
+}
+
+.assinatura {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -.035em;
+  color: var(--texto);
+  line-height: 1;
+}
+
+.assinatura .acentuado { color: var(--acento); }
+
+.links-topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links-topo a {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dourado);
+  transition: color .14s ease-out;
+}
+
+.links-topo a:hover { color: var(--texto); }
+
+/* ── Tipografia ───────────────────────────────────────────── */
+
+.placa {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--acento);
+  margin: 0 0 14px;
+}
+
+h1, h2 {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+  margin: 0 0 18px;
+  color: var(--texto);
+}
+
+h1 { font-weight: 900; font-size: clamp(46px, 7vw, 84px); }
+h2 { font-size: clamp(28px, 4vw, 46px); }
+
+/* Título que carrega o símbolo do próprio projeto */
+h2.com-simbolo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+h2.com-simbolo img {
+  width: clamp(38px, 5vw, 56px);
+  height: auto;
+  flex: none;
+}
+
+/* Tela do projeto dentro de um celular, na coluna da direita */
+.tela-projeto { margin: 0; }
+
+.celular {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 11px;
+  border-radius: 46px;
+  background: var(--aparelho);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09);
+}
+
+.celular img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 36px;
+}
+
+/* a ilha preta em cima da barra de status do print */
+.celular::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--aparelho);
+}
+
+.legenda {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--texto-suave);
+  margin: 14px 0 0;
+}
+
+.corpo {
+  font-size: 17px;
+  line-height: 1.68;
+  color: var(--texto-suave);
+  max-width: 56ch;
+  margin: 0 0 14px;
+}
+
+.corpo:last-of-type { margin-bottom: 0; }
+
+/* ── Botões ───────────────────────────────────────────────── */
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(22px, 2.6vw, 30px);
+}
+
+.botao {
+  display: inline-block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 26px;
+  border-radius: 6px;
+  background: var(--acento-forte);
+  color: #FFFFFF;
+  border: 1px solid var(--acento-forte);
+  transition: background .14s ease-out, border-color .14s ease-out, color .14s ease-out;
+}
+
+.botao:hover { background: var(--acento-hover); border-color: var(--acento-hover); }
+
+.botao.contorno {
+  background: transparent;
+  color: var(--texto);
+  border-color: var(--borda);
+}
+
+.botao.contorno:hover { border-color: var(--acento); color: var(--acento); }
+
+/* ── Fichas de tecnologia: só contorno ────────────────────── */
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--texto-suave);
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  padding: 7px 14px;
+}
+
+/* ── Decisões técnicas ────────────────────────────────────── */
+
+.placa-interna { margin: clamp(34px, 4vw, 44px) 0 14px; }
+
+.decisoes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 62ch;
+}
+
+.decisoes li {
+  position: relative;
+  padding: 15px 0 15px 24px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--texto-suave);
+  border-top: 1px solid var(--borda);
+}
+
+.decisoes li:last-child { border-bottom: 1px solid var(--borda); }
+
+.decisoes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 9px;
+  height: 2px;
+  background: var(--acento);
+}
+
+.decisoes code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .86em;
+  color: var(--texto);
+}
+
+/* ── Coluna de dados: hairlines, sem caixa ────────────────── */
+
+.dados { margin: 0; display: grid; }
+
+.dados > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px 18px;
+  padding: 20px 0;
+  border-top: 1px solid var(--borda);
+}
+
+.dados > div:last-child { border-bottom: 1px solid var(--borda); }
+
+.dados dt {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 900;
+  font-size: clamp(42px, 5.4vw, 68px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: .92;
+  font-variant-numeric: tabular-nums;
+  color: var(--dourado);
+  min-width: 2.2ch;
+}
+
+.abertura .dados dt {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--acento);
+  min-width: 0;
+}
+
+.abertura .dados > div { grid-template-columns: minmax(0, 1fr); }
+
+.dados dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.abertura .dados dd {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -.02em;
+  color: var(--texto);
+}
+
+/* Mesma régua de números, deitada sob as duas colunas */
+.dados.linha {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0 36px;
+  margin-top: clamp(24px, 4vw, 44px);
+}
+
+.dados.linha > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.dados.linha > div:last-child { border-bottom: none; }
+
+/* ── Fluxo: aplicação → API → banco ───────────────────────── */
+
+.fluxo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  margin: clamp(26px, 3vw, 38px) 0 0;
+}
+
+.no {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 22px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+
+.no h3 {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -.025em;
+  color: var(--texto);
+  margin: 0;
+}
+
+.no p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--texto-suave);
+  margin: 0;
+}
+
+.no-tec {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--borda);
+}
+
+/* o nó do meio é o ponto da página: só ele leva a cor */
+.no.destaque {
+  position: relative;
+  border: 2px solid var(--acento);
+  background: var(--acento-fraco);
+  padding: 24px 21px;
+}
+
+.no.destaque h3 { color: var(--acento); }
+.no.destaque .no-tec { border-top-color: var(--acento); color: var(--texto); }
+
+.marcador {
+  position: absolute;
+  top: -11px;
+  left: 20px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: var(--acento-forte);
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+
+.seta {
+  align-self: center;
+  padding: 0 clamp(10px, 2vw, 22px);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--acento);
+}
+
+.divisor {
+  border: 0;
+  border-top: 1px solid var(--borda);
+  margin: clamp(34px, 3.8vw, 48px) 0 clamp(20px, 2.4vw, 28px);
+}
+
+/* ── De onde veio o projeto ───────────────────────────────── */
+
+.porque {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+  margin-top: clamp(44px, 6vw, 68px);
+  padding-top: clamp(44px, 6vw, 68px);
+  border-top: 1px solid var(--borda);
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.porque .placa { margin-top: 0; }
+
+/* ── Grupos de habilidade ─────────────────────────────────── */
+
+.grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+  gap: 14px;
+  margin-top: clamp(24px, 2.8vw, 34px);
+}
+
+/* Blocos pretos dentro da faixa clara, com o título em dourado:
+   é o único ponto dourado da faixa, como a roda no carro.
+   As cores aqui são fixas de propósito — o bloco é sempre preto. */
+.grupo {
+  background: #0B0B0B;
+  border-radius: 6px;
+  padding: 22px 20px 24px;
+}
+
+.grupo h3 {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #C6AC72;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #242424;
+}
+
+.grupo ul { margin: 0; padding: 0; list-style: none; }
+
+.grupo li {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #F2F2F2;
+  padding: 5px 0;
+}
+
+/* ── Contato ──────────────────────────────────────────────── */
+
+.contatos {
+  margin: clamp(26px, 3vw, 36px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contatos li { border-top: 1px solid var(--borda); }
+.contatos li:last-child { border-bottom: 1px solid var(--borda); }
+
+.contatos a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: 22px 0;
+  text-decoration: none;
+  transition: color .14s ease-out;
+}
+
+.contatos a:hover { color: var(--acento); }
+
+/* logo da plataforma à esquerda, colada no nome */
+.marca-contato {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.icone {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  color: var(--acento);
+  transition: color .14s ease-out;
+}
+
+.rotulo-contato {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -.02em;
+  color: inherit;
+}
+
+.valor-contato {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  color: var(--texto-suave);
+  transition: color .14s ease-out;
+}
+
+.contatos a:hover .valor-contato { color: var(--acento); }
+
+/* ── Selo e rodapé ────────────────────────────────────────── */
+
+.selo { justify-self: center; }
+.selo img { width: clamp(150px, 22vw, 240px); height: auto; display: block; }
+
+.rodape {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: clamp(34px, 4vw, 46px) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--borda);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.rodape img { width: 30px; height: 30px; display: block; }
+
+/* ── Entrada dos blocos ao rolar ──────────────────────────────
+   Só vale quando o JS ligou a classe js-anim no <html>: sem
+   script, nada fica escondido e a página continua legível. */
+
+.js-anim .faixa .interno > * {
+  opacity: 0;
+}
+
+/* Só a abertura desloca: é o único momento orquestrado da página.
+   Nas outras faixas o bloco apenas aparece — repetir a subida em
+   cada seção é o enfeite que faz tudo parecer template. */
+.js-anim header.faixa .interno > * {
+  transform: translateY(12px);
+}
+
+.js-anim .faixa .interno > .visivel {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .2s ease-out,
+    transform .18s cubic-bezier(.33, 1, .68, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-anim .faixa .interno > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* ── Telas estreitas ──────────────────────────────────────── */
+
+/* Abaixo disso as três colunas ficariam estreitas demais: volta a empilhar,
+   na mesma ordem de antes — descrição, decisões, celular, números. */
+@media (max-width: 1040px) {
+  .interno.tres { grid-template-columns: minmax(0, 1fr); gap: 46px; }
+  .interno.tres .col-descricao { order: 1; }
+  .interno.tres .col-decisoes { order: 2; }
+  .interno.tres .tela-projeto { order: 3; width: 100%; }
+  .interno.tres .celular { max-width: 320px; }
+  .interno.tres .dados.linha { order: 4; margin-top: 0; }
+  .interno.tres .porque { order: 5; }
+  .interno.tres .tela-projeto .legenda { text-align: left; }
+  .acoes-tela { justify-content: flex-start; margin-top: 26px; }
+}
+
+@media (max-width: 860px) {
+  .interno { grid-template-columns: minmax(0, 1fr); gap: 46px; }
+  .selo { justify-self: start; }
+  .links-topo { gap: 8px 20px; }
+  .dados.linha { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .dados.linha > div:last-child { border-bottom: 1px solid var(--borda); }
+  .tela-projeto { max-width: 420px; }
+  .fluxo { grid-template-columns: minmax(0, 1fr); }
+  .porque { grid-template-columns: minmax(0, 1fr); }
+  .seta { transform: rotate(90deg); padding: 16px 0; justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Página atual no menu: a cor do acento e um traço embaixo.
+   O estado vem do aria-current no HTML, não de JS. */
+.links-topo a[aria-current="page"] {
+  color: var(--dourado);
+  border-bottom: 1px solid var(--dourado);
+  padding-bottom: 3px;
+}
+
+/* ── Cartão pessoal: a foto e os dados escritos como entidade ──
+   O bloco de código é preto fixo, como os blocos da stack — ele é
+   sempre um editor, não acompanha o tema da faixa. O dourado fica
+   nos valores, que é onde estão os dados: mesma regra dos números. */
+
+.cartao-pessoal {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: clamp(26px, 3.4vw, 44px);
+  align-items: center;
+  margin: clamp(40px, 5vw, 62px) 0 0;
+}
+
+.foto-pessoal { margin: 0; }
+.foto-pessoal .foto { width: 100%; }
+
+.codigo-pessoal {
+  margin: 0;
+  padding: 24px 22px;
+  background: #0B0B0B;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #F2F2F2;
+  tab-size: 4;
+}
+
+.codigo-pessoal .pal  { color: #4D8DF5; }   /* palavra-chave */
+.codigo-pessoal .tipo { color: #8FB9FA; }   /* tipo */
+.codigo-pessoal .txt  { color: #C6AC72; }   /* texto entre aspas */
+.codigo-pessoal .num  { color: #C6AC72; }   /* número */
+.codigo-pessoal .anot { color: #C6AC72; }   /* anotação */
+.codigo-pessoal .com  { color: #85858E; }   /* comentário */
+
+@media (max-width: 860px) {
+  .cartao-pessoal { grid-template-columns: minmax(0, 1fr); }
+  .foto-pessoal { max-width: 400px; }
+  .codigo-pessoal { font-size: 12px; padding: 20px 18px; }
+}
+
+/* Título curto no alto das páginas internas */
+.titulo-pagina { margin-bottom: 0; }
+
+/* Rodapé das páginas internas */
+.rodape-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--borda);
+  margin-top: clamp(40px, 5vw, 60px);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.rodape-pagina .logo { width: 30px; height: 30px; }
+.rodape-pagina a { color: var(--acento); text-decoration: none; }
+.rodape-pagina a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .links-topo { width: 100%; gap: 10px 24px; }
+}
+
+/* ── Vitrine de projetos ──────────────────────────────────────
+   Só o que identifica: a tela, o nome e a porta de entrada.
+   A informação inteira mora na página do projeto. */
+
+.vitrine {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  column-gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.vitrine .tela-projeto { width: 280px; }
+.vitrine .celular { max-width: 280px; }
+.vitrine h2 { margin-bottom: clamp(20px, 3vw, 28px); }
+
+/* ── Menu ─────────────────────────────────────────────────────
+   Alvo de toque de 44px no celular (mínimo do guia de UX);
+   no desktop o alvo do cursor pode ser menor. */
+
+.links-topo a[aria-current="page"] {
+  color: var(--dourado);
+  border-bottom: 1px solid var(--dourado);
+}
+
+.links-topo a {
+  display: inline-block;
+  padding: 6px 0;
+}
+
+/* ── Foto pessoal, no fim da faixa de habilidades ────────────── */
+.foto-pessoal {
+  margin: clamp(40px, 5vw, 62px) 0 0;
+  max-width: 400px;
+}
+
+/* ── Rodapé das páginas internas ─────────────────────────────── */
+.rodape-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--borda);
+  margin-top: clamp(38px, 5vw, 56px);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.rodape-pagina .logo { width: 30px; height: 30px; }
+.rodape-pagina a { color: var(--acento); text-decoration: none; transition: color .14s ease-out; }
+.rodape-pagina a:hover { color: var(--acento-hover); }
+
+@media (max-width: 860px) {
+  .vitrine { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .vitrine .tela-projeto { width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .links-topo { width: 100%; gap: 0 26px; }
+  .links-topo a { padding: 13px 0; }  /* 44px de alvo de toque */
+}
+
+/* ── Janela de navegador ──────────────────────────────────────
+   Moldura de app aberto: três bolinhas, a URL, e o print embaixo.
+   Fundo transparente de propósito — a barra herda a cor da faixa
+   e só a borda desenha a moldura, sem virar card pesado.
+   As bolinhas são monocromáticas: vermelho/amarelo/verde do macOS
+   trariam três cores de fora do sistema. */
+
+.janela {
+  display: block;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  /* a moldura envolve o print nos quatro lados: a barra em cima e
+     uma margem de vidro nas laterais e embaixo, como numa janela
+     de verdade. O fundo é translúcido, não sólido. */
+  padding: 0 8px 8px;
+  background: rgba(255, 255, 255, .04);
+  text-decoration: none;
+  margin: clamp(26px, 3vw, 36px) 0 0;
+  transition: border-color .14s ease-out, background .14s ease-out;
+}
+
+.janela:hover { background: rgba(255, 255, 255, .07); }
+
+.janela:hover { border-color: var(--acento); }
+
+.janela-barra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 6px;
+}
+
+.janela-bolinhas {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.janela-bolinhas span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* as três cores da marca, no lugar do vermelho-amarelo-verde do macOS */
+.janela-bolinhas span:nth-child(1) { background: var(--texto); }
+.janela-bolinhas span:nth-child(2) { background: var(--acento); }
+.janela-bolinhas span:nth-child(3) { background: var(--dourado); }
+
+.janela-url {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--texto-suave);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color .14s ease-out;
+}
+
+.janela:hover .janela-url { color: var(--acento); }
+
+.janela img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.janela-legenda {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--texto-suave);
+  margin: 12px 0 0;
+}
+
+/* Vitrine de três colunas: celular · nome e botão · janela do app.
+   O nome fica onde sempre esteve, no meio; a janela ganha a direita. */
+.vitrine-tripla {
+  /* a faixa abre um pouco mais que as outras para a janela poder ir
+     para a direita sem precisar encolher */
+  max-width: 1320px;
+  grid-template-columns: 280px minmax(0, 1fr) minmax(0, 1.25fr);
+  column-gap: clamp(28px, 3.4vw, 52px);
+}
+
+.vitrine-tripla .janela { justify-self: end; width: 100%; }
+
+.vitrine .janela { margin-top: 0; }
+
+@media (max-width: 1040px) {
+  .vitrine-tripla { grid-template-columns: 280px minmax(0, 1fr); }
+  .vitrine-tripla .janela { grid-column: 1 / -1; margin-top: clamp(26px, 3vw, 36px); }
+}
+
+@media (max-width: 860px) {
+  .vitrine-tripla { grid-template-columns: minmax(0, 1fr); }
+}

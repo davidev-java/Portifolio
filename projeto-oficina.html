@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de oficina mecânica — davidev.java</title>
+  <meta name="description" content="API em Spring Boot para clientes, veículos e ordens de serviço. JWT, OAuth2 com Google, cinco perfis de acesso e modo demo público isolado.">
+  <link rel="icon" href="imagens/favicon.png?v=3" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <script>document.documentElement.classList.add("js-anim");</script>
+</head>
+<body>
+
+<!-- ═══ FAIXA 01 — ESCURA · o projeto ════════════════════════ -->
+<header class="faixa" data-tema="escuro">
+  <div class="interno-largo">
+    <nav class="topo">
+      <a class="marca" href="index.html">
+        <img class="logo" src="imagens/logo.png" alt="" width="44" height="44">
+        <span class="assinatura">davidev<span class="acentuado">.java</span></span>
+      </a>
+      <ul class="links-topo">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="projetos.html" aria-current="page">Projetos</a></li>
+        <li><a href="sobre.html">Sobre mim</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="interno tres">
+    <div class="col-descricao">
+      <p class="placa">Projeto 01 · sistema interno</p>
+      <h1>Sistema de oficina mecânica</h1>
+      <p class="corpo">API em Spring Boot para clientes, veículos e ordens de serviço. O usuário entra por conta Google ou por e-mail e senha, e os dois caminhos terminam no mesmo JWT. Cinco perfis definem o que cada pessoa alcança, do administrador ao cliente, que só vê os próprios veículos e as próprias ordens.</p>
+      <p class="corpo">Tem um modo demo público, isolado do banco real por uma coluna própria e reforçado no filtro de autenticação: quem entra no demo não alcança nenhuma rota do sistema de verdade. Os dados fictícios se refazem sozinhos a cada seis horas e há limite de escrita por IP.</p>
+      <ul class="stack">
+        <li>Java 21</li>
+        <li>Spring Boot 3.5</li>
+        <li>Spring Security</li>
+        <li>JPA / Hibernate</li>
+        <li>PostgreSQL</li>
+        <li>MapStruct</li>
+        <li>React</li>
+      </ul>
+    </div>
+
+    <div class="col-decisoes">
+      <p class="placa placa-interna">Decisões que eu tomei</p>
+      <ul class="decisoes">
+        <li>Os dois caminhos de login terminam no mesmo JWT. O resto do sistema não precisa saber se a pessoa entrou pelo Google ou por senha.</li>
+        <li>O bloqueio do usuário demo fica no filtro de autenticação, não no controller. Assim qualquer rota nova já nasce protegida, sem eu precisar lembrar de protegê-la.</li>
+        <li>A API responde 401 puro em vez de redirecionar para uma tela de login. Quem consome é uma SPA, e um redirect quebraria a chamada em vez de avisar o erro.</li>
+        <li>O <code>PasswordEncoder</code> mora numa classe separada da configuração de segurança, senão vira dependência circular na subida da aplicação.</li>
+      </ul>
+      <div class="acoes">
+        <a class="botao contorno" href="https://github.com/davidev-java" target="_blank" rel="noopener">Ver no GitHub</a>
+      </div>
+    </div>
+
+    <figure class="tela-projeto">
+      <div class="celular">
+        <img src="imagens/oficina-projeto.jpg" alt="Menu do sistema de oficina no celular, com ordens de serviço, clientes, veículos e usuários" width="620" height="1048">
+      </div>
+      <figcaption class="legenda">projeto-oficina-cyan.vercel.app</figcaption>
+      <div class="acoes acoes-tela">
+        <a class="botao" href="https://projeto-oficina-cyan.vercel.app/login" target="_blank" rel="noopener">Abrir o sistema</a>
+      </div>
+    </figure>
+
+    <dl class="dados linha">
+      <div><dt>5</dt><dd>perfis de acesso, do administrador ao cliente final</dd></div>
+      <div><dt>6h</dt><dd>intervalo em que o modo demo se refaz sozinho</dd></div>
+      <div><dt>2</dt><dd>formas de login, conta Google e e-mail com senha</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ═══ FAIXA 02 — CLARA · por que uma oficina ═══════════════ -->
+<section class="faixa" data-tema="claro">
+  <div class="interno unico">
+    <p class="placa">Por que uma oficina</p>
+    <h2>Escolhi um lugar que eu entendo por dentro</h2>
+    <p class="corpo">Carro é o que eu gosto. Faço curso de mecânica no SENAI e vou a evento de carro sempre que aparece um.</p>
+    <p class="corpo">O sistema nasceu daí. Eu não fui atrás de um tema de exercício: escolhi um lugar que eu frequento, e aí sabia o que uma oficina precisa de verdade — ordem de serviço que muda de status, mecânico que só mexe no que é dele, cliente que quer olhar o próprio carro sem ver o dos outros.</p>
+
+    <div class="acoes">
+      <a class="botao" href="projeto-aprovaia.html">Próximo projeto</a>
+      <a class="botao contorno" href="projetos.html">Voltar aos projetos</a>
+    </div>
+
+    <p class="rodape-pagina">
+      <img class="logo" src="imagens/logo.png" alt="" width="30" height="30">
+      <span>davidev.java — David, programador backend</span>
+      <a href="index.html#contato">Contato</a>
+    </p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
